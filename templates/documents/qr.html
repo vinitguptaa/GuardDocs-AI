@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}QR | {{ doc.title }}{% endblock %}
+{% block content %}
+<section class="narrow-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Dynamic QR</p>
+      <h1>{{ doc.title }}</h1>
+    </div>
+    <a class="button ghost" href="{{ url_for('documents.editor', document_id=doc.id) }}">Back</a>
+  </div>
+  <form class="upload-strip" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="expires_at" type="datetime-local">
+    <button class="button" type="submit">Generate QR</button>
+  </form>
+  <div class="document-grid">
+    {% for qr in records %}
+      <article class="doc-card">
+        <img class="qr-img" src="{{ url_for('documents.qr_image', qr_id=qr.id) }}" alt="Document QR">
+        <p>Created {{ qr.created_at.strftime('%d %b %Y %H:%M') }}</p>
+        <a class="button ghost" href="{{ url_for('documents.qr_image', qr_id=qr.id) }}">Download</a>
+      </article>
+    {% else %}
+      <div class="empty-state">No QR codes yet.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

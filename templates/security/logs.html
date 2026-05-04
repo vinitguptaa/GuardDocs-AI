@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow-page">
+  <h1>Security logs</h1>
+  <div class="table-list">
+    {% for entry in entries %}
+      <div><span>{{ entry.created_at.strftime('%d %b %Y %H:%M') }}</span><strong>{{ entry.event_type }}</strong><small>{{ entry.severity }} · {{ entry.detail or entry.ip_address or '' }}</small></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

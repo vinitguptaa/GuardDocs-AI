@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Chatbot - MindCare{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <div class="chat-heading">
+        <div>
+            <p class="eyebrow">MindCare Assistant</p>
+            <h1>Friendly Support Chatbot</h1>
+        </div>
+        <span class="status-pill">NLP + LLM Ready</span>
+    </div>
+    <div class="suggestion-row">
+        <form method="post"><button class="chip" name="message" value="I feel stressed and overwhelmed" type="submit">I feel stressed</button></form>
+        <form method="post"><button class="chip" name="message" value="Help me relax with a breathing exercise" type="submit">Help me relax</button></form>
+        <form method="post"><button class="chip" name="message" value="I cannot sleep properly" type="submit">Sleep support</button></form>
+    </div>
+    <div class="chat-window">
+        {% for chat in chats %}
+            <div class="chat-row user"><p>{{ chat.user_message }}</p></div>
+            <div class="chat-row bot"><p>{{ chat.bot_response }}</p><span>{{ chat.emotion }}</span></div>
+        {% else %}
+            <div class="chat-row bot"><p>Hi, I am your MindCare assistant. You can share everything with me: what happened, how it made you feel, and what you wish someone understood. I will listen kindly and answer with care.</p><span>welcoming</span></div>
+        {% endfor %}
+    </div>
+    <form class="chat-form" method="post">
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Share anything with me. I will listen and answer kindly..." required></textarea>
+        <button class="button" type="submit">Send</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | GuardianDocs AI{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="active" href="{{ url_for('main.dashboard') }}">Documents</a>
+    <a href="{{ url_for('main.activity') }}">Activity</a>
+    <a href="{{ url_for('security.logs') }}">Security logs</a>
+    <a href="{{ url_for('main.settings') }}">Settings</a>
+  </aside>
+  <section class="workspace">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Your live documents</h1>
+      </div>
+      <form class="inline-form" action="{{ url_for('documents.create_document') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="New document title">
+        <button class="button" type="submit">New document</button>
+      </form>
+    </div>
+
+    <div class="metrics">
+      <div><span>{{ documents|length }}</span><small>Active docs</small></div>
+      <div><span>{{ deleted }}</span><small>Recoverable</small></div>
+      <div><span>{{ notifications|length }}</span><small>Recent alerts</small></div>
+      <div><span>{{ security_events|length }}</span><small>Security events</small></div>
+    </div>
+
+    <section class="upload-strip">
+      <form action="{{ url_for('documents.upload_document') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="Optional title">
+        <input name="file" type="file" accept=".pdf,.txt,.md,.rtf" required>
+        <button class="button secondary" type="submit">Upload</button>
+      </form>
+    </section>
+
+    <div class="document-grid">
+      {% for doc in documents %}
+        <article class="doc-card">
+          <div class="card-top">
+            <span class="badge {{ doc.authenticity_status|lower }}">{{ doc.authenticity_status }}</span>
+            <span>{{ doc.doc_type }}</span>
+          </div>
+          <h2><a href="{{ url_for('documents.editor', document_id=doc.id) }}">{{ doc.title }}</a></h2>
+          <p>{{ preview(doc.content) }}</p>
+          <div class="card-actions">
+            <a class="button ghost" href="{{ url_for('documents.editor', document_id=doc.id) }}">Open</a>
+            <a class="button ghost" href="{{ url_for('documents.qr_page', document_id=doc.id) }}">QR</a>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty-state">Create or upload a document to start collaborating.</div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

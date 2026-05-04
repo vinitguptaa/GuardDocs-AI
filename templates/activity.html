@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow-page">
+  <h1>Activity history</h1>
+  <div class="table-list">
+    {% for log in logs %}
+      <div><span>{{ log.created_at.strftime('%d %b %Y %H:%M') }}</span><strong>{{ log.action }}</strong><small>{{ log.detail or '' }}</small></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

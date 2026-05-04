@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Signup - MindCare{% endblock %}
+{% block content %}
+<section class="auth-shell signup-scene">
+    <div class="signup-layout">
+        <aside class="welcome-panel">
+            <p class="eyebrow">Start gently</p>
+            <h1>Your support space begins here.</h1>
+            <p>We keep your wellbeing reports, support chats, counsellor requests, and trusted nominee details in one calm dashboard.</p>
+            <div class="comfort-list">
+                <span>Private account</span>
+                <span>Trusted nominee alert</span>
+                <span>Friendly support chat</span>
+            </div>
+        </aside>
+        <form class="form-card wide signup-card" method="post">
+            <h1>Create Account</h1>
+            <p class="muted">Add your details and a trusted nominee who can be alerted during high-risk results.</p>
+            <div class="form-grid">
+                <label>Name* <input name="name" placeholder="Your full name" required></label>
+                <label>Email* <input type="email" name="email" placeholder="you@example.com" required></label>
+                <label>Password* <input type="password" name="password" minlength="8" placeholder="Minimum 8 characters" required></label>
+                <label>Phone <input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number"></label>
+                <label>Age <input type="number" name="age" min="10" max="100" placeholder="Age"></label>
+                <label>Gender
+                    <select name="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </label>
+                <label>Nominee Name* <input name="nominee_name" placeholder="Trusted person name" required></label>
+                <label>Nominee Email* <input type="email" name="nominee_email" placeholder="nominee@example.com" required></label>
+                <label>Nominee Phone* <input name="nominee_phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number" required></label>
+            </div>
+            <button class="button full" type="submit">Create My Safe Space</button>
+            <p class="form-link">Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+        </form>
+    </div>
+</section>
+{% endblock %}

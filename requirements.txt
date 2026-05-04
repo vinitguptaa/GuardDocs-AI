@@ -1,0 +1,16 @@
+Flask>=3.0,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-Login>=0.6,<1
+Flask-WTF>=1.2,<2
+Flask-SocketIO>=5.3,<6
+python-socketio>=5.11,<6
+Werkzeug>=3.0,<4
+psycopg2-binary>=2.9,<3
+PyMySQL>=1.1,<2
+pdfplumber>=0.11,<1
+PyPDF2>=3.0,<4
+reportlab>=4.2,<5
+qrcode[pil]>=7.4,<8
+openai>=1.30,<2
+python-dotenv>=1.0,<2
+eventlet>=0.36,<1

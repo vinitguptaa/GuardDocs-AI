@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}GuardianDocs AI | Secure live documents{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">AI document command center</p>
+    <h1>GuardianDocs AI</h1>
+    <p>Collaborate on live documents with instant sync, AI summaries, tamper detection, time-locked access, and QR links that always open the latest version.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('auth.signup') }}">Create workspace</a>
+      <a class="button ghost" href="{{ url_for('auth.login') }}">Open dashboard</a>
+    </div>
+  </div>
+  <div class="hero-panel" aria-label="Live document preview">
+    <div class="doc-window">
+      <div class="doc-toolbar"><span></span><span></span><span></span></div>
+      <h2>Acquisition Memo</h2>
+      <p class="line strong"></p>
+      <p class="line"></p>
+      <p class="line short"></p>
+      <div class="status-grid">
+        <span>VERIFIED</span>
+        <span>Live sync</span>
+        <span>AI ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="feature-band">
+  <article><strong>Real-time editing</strong><span>Socket-powered updates, auto-save, presence, and owner/editor/viewer roles.</span></article>
+  <article><strong>AI intelligence</strong><span>Summaries, question answering, rewriting guidance, and document insight hooks.</span></article>
+  <article><strong>Trust controls</strong><span>Hash verification, metadata review, time locks, security logs, and dynamic QR access.</span></article>
+</section>
+{% endblock %}

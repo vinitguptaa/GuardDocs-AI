@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Calm abstract landscape">
+  <rect width="1600" height="900" fill="#bfe9f3"/>
+  <path d="M0 620 C220 500 400 660 620 540 C820 430 950 610 1160 500 C1360 392 1480 460 1600 405 L1600 900 L0 900 Z" fill="#7fc8a9"/>
+  <path d="M0 710 C230 610 390 760 650 650 C880 555 1010 730 1230 608 C1410 508 1510 570 1600 520 L1600 900 L0 900 Z" fill="#4b93c3" opacity="0.75"/>
+  <circle cx="1260" cy="210" r="110" fill="#ffffff" opacity="0.55"/>
+  <path d="M260 300 C360 210 520 210 620 310 C720 410 875 405 965 300" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" opacity="0.65"/>
+  <path d="M350 390 C450 330 560 350 640 420 C720 490 850 495 940 420" fill="none" stroke="#e8f7f1" stroke-width="22" stroke-linecap="round" opacity="0.72"/>
+</svg>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MindCare{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>Dashboard</h1>
+    <p>Please log in to view reports, prediction history, chat summaries, and counselling appointments.</p>
+    <a class="button" href="{{ url_for('auth.login') }}">Login</a>
+</section>
+{% endblock %}

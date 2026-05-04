@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }} | GuardianDocs AI{% endblock %}
+{% block content %}
+<div class="editor-layout" data-document-id="{{ doc.id }}" data-can-edit="{{ 'true' if can_edit else 'false' }}">
+  <section class="editor-main">
+    <div class="editor-bar">
+      <input id="docTitle" value="{{ doc.title }}" {% if not can_edit %}readonly{% endif %}>
+      <div class="editor-actions">
+        <span id="syncStatus">Synced</span>
+        <button class="button ghost" id="verifyBtn" type="button">Verify</button>
+        <a class="button ghost" href="{{ url_for('documents.qr_page', document_id=doc.id) }}">QR</a>
+      </div>
+    </div>
+    <textarea id="docContent" {% if not can_edit %}readonly{% endif %}>{{ doc.content }}</textarea>
+  </section>
+  <aside class="assistant-panel">
+    <div class="panel-block">
+      <h2>AI assistant</h2>
+      <div class="segmented">
+        <button data-summary="short" type="button">Short</button>
+        <button data-summary="key_points" type="button">Key points</button>
+        <button data-summary="executive" type="button">Executive</button>
+      </div>
+      <div id="aiOutput" class="ai-output">Ask for a summary or question this document.</div>
+      <div class="chat-row">
+        <input id="aiQuestion" placeholder="Ask about the document">
+        <button class="button secondary" id="askAi" type="button">Ask</button>
+      </div>
+    </div>
+
+    <div class="panel-block">
+      <h2>Access control</h2>
+      <form action="{{ url_for('documents.permissions', document_id=doc.id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="email" type="email" placeholder="user@example.com">
+        <select name="role">
+          <option value="viewer">Viewer</option>
+          <option value="editor">Editor</option>
+        </select>
+        <input name="unlock_at" type="datetime-local">
+        <input name="expires_at" type="datetime-local">
+        <button class="button ghost" type="submit">Grant</button>
+      </form>
+    </div>
+
+    <div class="panel-block">
+      <h2>Time lock</h2>
+      <form action="{{ url_for('documents.timelock', document_id=doc.id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="unlock_at" type="datetime-local">
+        <input name="expires_at" type="datetime-local">
+        <label class="check"><input name="self_destruct_on_access" type="checkbox"> Self-destruct on external access</label>
+        <button class="button ghost" type="submit">Apply</button>
+      </form>
+    </div>
+
+    <div class="panel-block">
+      <h2>Version history</h2>
+      <div class="version-list">
+        {% for version in versions %}
+          <form action="{{ url_for('documents.restore_version', document_id=doc.id, version_id=version.id) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <span>#{{ version.id }} {{ version.created_at.strftime('%d %b %H:%M') }}</span>
+            <button type="submit">Restore</button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}

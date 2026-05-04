@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign up | GuardianDocs AI{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <form class="auth-card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h1>Create workspace</h1>
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required minlength="8">
+    <button class="button" type="submit">Sign up</button>
+  </form>
+</section>
+{% endblock %}

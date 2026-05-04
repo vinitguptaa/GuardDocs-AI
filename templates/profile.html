@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile - MindCare{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>Your Profile</h1>
+    <div class="info-list">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone or "Not added" }}</p>
+        <p><strong>Age:</strong> {{ user.age or "Not added" }}</p>
+        <p><strong>Gender:</strong> {{ user.gender or "Not added" }}</p>
+    </div>
+    <h2>Emergency Nominee</h2>
+    <div class="info-list">
+        <p><strong>Name:</strong> {{ contact.nominee_name }}</p>
+        <p><strong>Email:</strong> {{ contact.nominee_email }}</p>
+        <p><strong>Phone:</strong> {{ contact.nominee_phone }}</p>
+    </div>
+</section>
+{% endblock %}

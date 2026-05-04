@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Home - MindCare{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Mental Health Prediction and Support System</p>
+        <h1>MindCare</h1>
+        <p class="hero-copy">
+            A calm web platform for mental health screening, supportive conversation,
+            counsellor connection, and trusted nominee alerts.
+        </p>
+        <div class="hero-actions">
+            <a class="button" href="{{ url_for('auth.signup') }}">Get Started</a>
+            <a class="button secondary" href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="feature-grid">
+        <article class="feature-card">
+            <h2>Prediction</h2>
+            <p>Answer a short wellbeing questionnaire and receive a low, medium, or high risk result.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Support Chat</h2>
+            <p>Share how you feel and receive friendly grounding suggestions and encouragement.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Counsellors</h2>
+            <p>Request an appointment with available counsellors from the support section.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

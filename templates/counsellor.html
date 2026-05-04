@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Counsellor - MindCare{% endblock %}
+{% block content %}
+<section class="section">
+    <h1>Counsellor Support</h1>
+    <div class="feature-grid">
+        {% for counsellor in counsellors %}
+            <article class="feature-card">
+                <h2>{{ counsellor.name }}</h2>
+                <p>{{ counsellor.specialization }}</p>
+                <p><strong>Email:</strong> {{ counsellor.email }}</p>
+                <p><strong>Available:</strong> {{ counsellor.availability }}</p>
+            </article>
+        {% endfor %}
+    </div>
+
+    <form class="form-card wide stacked" method="post">
+        <h2>Book Appointment</h2>
+        <label>Counsellor
+            <select name="counsellor_name" required>
+                <option value="">Choose counsellor</option>
+                {% for counsellor in counsellors %}
+                    <option value="{{ counsellor.name }}">{{ counsellor.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Preferred Date <input type="date" name="preferred_date" required></label>
+        <label>Message <textarea name="message" rows="4" required></textarea></label>
+        <button class="button" type="submit">Request Counselling</button>
+    </form>
+
+    <h2>Your Requests</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Counsellor</th><th>Date</th><th>Status</th><th>Message</th></tr></thead>
+            <tbody>
+                {% for request in requests %}
+                    <tr>
+                        <td>{{ request.counsellor_name }}</td>
+                        <td>{{ request.preferred_date }}</td>
+                        <td>{{ request.status }}</td>
+                        <td>{{ request.message }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4">No requests yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

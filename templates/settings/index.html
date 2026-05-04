@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow-page">
+  <h1>Settings</h1>
+  <div class="settings-grid">
+    <article><strong>Database</strong><span>Set DATABASE_URL for PostgreSQL or MySQL. SQLite is used locally.</span></article>
+    <article><strong>AI provider</strong><span>Set OPENAI_API_KEY and optional OPENAI_MODEL. Local fallback works without a key.</span></article>
+    <article><strong>Storage</strong><span>Uploads and QR images are stored locally and can be swapped for cloud buckets.</span></article>
+  </div>
+</section>
+{% endblock %}

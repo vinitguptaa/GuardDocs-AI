@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Prediction - MindCare{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="split">
+        <form class="form-card wide" method="post">
+            <h1>Mental Health Questionnaire</h1>
+            <p class="muted">Rate most items from 1 low to 10 high. Sleep is entered in hours.</p>
+            <div class="form-grid">
+                <label>Stress level <input type="number" name="stress_level" min="1" max="10" required></label>
+                <label>Anxiety level <input type="number" name="anxiety_level" min="1" max="10" required></label>
+                <label>Depression level <input type="number" name="depression_level" min="1" max="10" required></label>
+                <label>Sleep hours <input type="number" step="0.5" name="sleep_hours" min="0" max="14" required></label>
+                <label>Social interaction <input type="number" name="social_interaction" min="1" max="10" required></label>
+                <label>Mood level <input type="number" name="mood_level" min="1" max="10" required></label>
+                <label>Appetite change <input type="number" name="appetite_change" min="1" max="10" required></label>
+                <label>Concentration level <input type="number" name="concentration_level" min="1" max="10" required></label>
+                <label>Fatigue level <input type="number" name="fatigue_level" min="1" max="10" required></label>
+            </div>
+            <button class="button full" type="submit">Predict Risk</button>
+        </form>
+        <aside class="result-panel">
+            <h2>Result</h2>
+            {% if result %}
+                <div class="risk {{ result.risk|lower|replace(' ', '-') }}">
+                    <strong>{{ result.risk }}</strong>
+                    <span>{{ result.confidence }}% confidence</span>
+                </div>
+                <p>Use this as a screening signal, not a diagnosis. Consider contacting a counsellor for professional support.</p>
+            {% else %}
+                <p>Your prediction result will appear here after submission.</p>
+            {% endif %}
+            <a href="{{ url_for('prediction.history') }}">View prediction history</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}

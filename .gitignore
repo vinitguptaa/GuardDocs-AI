@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+database/*.db
+database/alert_log.txt
+model/*.joblib
+model/metrics.txt
+.env
